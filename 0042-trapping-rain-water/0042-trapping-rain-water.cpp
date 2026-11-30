@@ -25,16 +25,39 @@ public:
         return ans;
     }
     int trap(vector<int>& height) {
-        int total = 0;
         int n = height.size();
-        vector<int> rightMax = RightMax(height); 
-        int leftMax = INT_MIN;
-        for(int i = 0; i < n; i++) {
-            leftMax = max(leftMax, height[i]);
-            int maxheight = min(rightMax[i], leftMax);
+        
+        int l = 0;
+        int r = n-1;
+        
+        int total = 0;
+        int leftMax = 0;
+        int rightMax = 0;
+        while (l < r) {
+            if (height[l] <= height[r]) {
+                if (leftMax > height[l]) {
+                    total += leftMax - height[l];
+                }
+                else {
+                    leftMax = height[l];
+                }
 
-            total += maxheight - height[i]; 
-        }
-        return total;
+                l = l + 1;
+            }
+            else {
+                if (rightMax > height[r]) {
+                    total += rightMax - height[r];
+                }
+                else {
+                    rightMax = height[r];
+                }
+
+                r -= 1;
+            }
+        
+        }  
+
+        return total; 
+
     }
 };

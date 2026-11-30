@@ -28,9 +28,10 @@ public:
         int total = 0;
         int n = height.size();
         vector<int> rightMax = RightMax(height); 
-        vector<int> leftMax = LeftMax(height); 
-        for(int i = 1; i < n; i++) {
-            int maxheight = min(rightMax[i], leftMax[i]);
+        int leftMax = INT_MIN;
+        for(int i = 0; i < n; i++) {
+            leftMax = max(leftMax, height[i]);
+            int maxheight = min(rightMax[i], leftMax);
 
             total += maxheight - height[i]; 
         }
